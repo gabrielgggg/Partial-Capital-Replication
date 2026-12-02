@@ -1,0 +1,56 @@
+========================================================================
+ Continuous-Time Sovereign Partial Default with Capital Accumulation
+ Intel Fortran (ifx) + OpenMP + Intel MKL 3D Upwind Solver
+========================================================================
+ Grid: (nB, nK, nz) = (  81,  41,  33)  N =   109593  OpenMP threads =  4
+ Capital: alpha= 0.320 delta_K= 0.100 chi= 1.829 K*=  2.0902 A= 0.7898
+ Domain:  B in [ 0.000, 1.000]  K in [ 0.627, 5.016]  q_floor= 0.400
+ Output:  data/solution
+------------------------------------------------------------------------
+ Stage 1 (Coarse warm start): ( 41, 21, 17)
+   Coarse done in 1345 steps ( 24.80s)  resV= 9.94E-06 resq= 3.27E-06
+ Stage 2 (Fine grid polish):
+ step     1 dt= 0.040 resV= 3.90E-01 resq= 2.57E-01 q=[ 0.176, 0.999] t=   0.1s
+ step   100 dt= 0.200 resV= 1.35E-02 resq= 6.10E-01 q=[ 0.173, 0.999] t=  16.5s
+ step   200 dt= 0.200 resV= 1.13E-02 resq= 4.91E-01 q=[ 0.177, 0.999] t=  32.7s
+ step   300 dt= 0.200 resV= 1.04E-02 resq= 5.00E-01 q=[ 0.181, 0.999] t=  48.1s
+ step   400 dt= 0.200 resV= 1.07E-02 resq= 5.19E-01 q=[ 0.181, 0.999] t=  63.3s
+ step   400: stalled; price relaxation 0.50, step cap  0.200
+ step   500 dt= 0.200 resV= 1.01E-02 resq= 3.17E-01 q=[ 0.181, 0.999] t=  77.9s
+ step   600 dt= 0.200 resV= 9.99E-03 resq= 3.06E-01 q=[ 0.181, 0.999] t=  91.9s
+ step   700 dt= 0.200 resV= 1.06E-02 resq= 3.29E-01 q=[ 0.181, 0.999] t= 106.4s
+ step   800 dt= 0.200 resV= 1.35E-02 resq= 4.09E-01 q=[ 0.181, 0.999] t= 120.9s
+ step   800: stalled; price relaxation 0.50, step cap  0.100
+ step   900 dt= 0.100 resV= 1.43E-05 resq= 2.11E-04 q=[ 0.181, 0.999] t= 134.4s
+ step  1000 dt= 0.100 resV= 3.29E-06 resq= 4.12E-05 q=[ 0.181, 0.999] t= 148.0s
+ step  1100 dt= 0.150 resV= 1.48E-03 resq= 6.37E-02 q=[ 0.181, 0.999] t= 161.6s
+ step  1200 dt= 0.150 resV= 3.36E-03 resq= 1.83E-01 q=[ 0.181, 0.999] t= 174.6s
+ step  1300 dt= 0.150 resV= 1.81E-03 resq= 8.44E-02 q=[ 0.181, 0.999] t= 188.4s
+ step  1400 dt= 0.150 resV= 2.20E-03 resq= 1.27E-01 q=[ 0.181, 0.999] t= 202.5s
+ step  1400: stalled; price relaxation 0.50, step cap  0.075
+ step  1500 dt= 0.075 resV= 4.73E-06 resq= 8.10E-05 q=[ 0.181, 0.999] t= 216.2s
+ step  1600 dt= 0.075 resV= 1.37E-06 resq= 2.87E-05 q=[ 0.181, 0.999] t= 231.2s
+ step  1700 dt= 0.113 resV= 4.74E-07 resq= 8.83E-06 q=[ 0.181, 0.999] t= 247.3s
+ step  1800 dt= 0.113 resV= 1.99E-07 resq= 2.82E-06 q=[ 0.181, 0.999] t= 263.3s
+ step  1900 dt= 0.120 resV= 8.98E-08 resq= 1.54E-06 q=[ 0.181, 0.999] t= 278.9s
+ step  1953 dt= 0.120 resV= 5.41E-08 resq= 9.85E-07 q=[ 0.181, 0.999] t= 288.1s
+------------------------------------------------------------------------
+ CONVERGED in  1953 steps ( 313.09s,   30734 sweep passes)  resV= 5.41E-08 resq= 9.85E-07
+ Ergodic density:   37 steps (  0.32s)  max|A^T g|= 9.95E-12  ||A^T g||_2= 9.84E-11
+ Monte Carlo (MKL VSL):  16 paths x  25000 yrs (  1.37s)
+------------------------------------------------------------------------
+ Boundary & Admissibility Diagnostics:
+   B top2 mass= 3.61E-11  B top10% mass= 3.84E-07  max B w/ mass= 0.925
+   K lo2 mass = 3.38E-31  K hi2 mass   = 2.10E-42  K support=[ 1.066, 3.919]
+   full def   = 1.08E-03  fd issuing   = 1.80E-07  std binds= 0.0033
+------------------------------------------------------------------------
+ Key Equilibrium Moments (Ergodic / Annual MC):
+   E[Y]= 1.0181  E[K]= 2.2066  E[K/Y]= 2.1754  E[I/Y]= 0.2144
+   E[B/Y]= 0.3056  sd(B/Y)= 0.1885  E[ds/Y]= 0.0340  E[dd/Y]= 0.0511
+   E[sp]= 0.0210  sd(sp)= 0.0343  P(d>0) erg= 0.2847  E[d|d>0]= 0.6669
+   MC pd_freq= 0.3756  pd_mean|pd= 0.4685  sd(y)= 0.1207  rho(y)= 0.9064
+   MC c_sd/y= 0.7675  I_sd/y= 1.8620  sd(I/Y)= 0.0253  corr(I,y)= 0.9272
+   MC corr(I,sp)=-0.5107  corr(sp,y)=-0.6855  corr(sp,B/Y)= 0.7867  corr(K,sp)=-0.7416
+ Total wall time:  314.79s
+========================================================================
+ Saved outputs to data/solution
