@@ -4,7 +4,7 @@ Replication package for Gabriel Mihalache, *Arrears, Investment, and the Persist
 
 Author: Gabriel Mihalache, The Ohio State University, [gmihalache.com](https://gmihalache.com/),
 [mihalache@gmail.com](mailto:mihalache@gmail.com). The paper is at
-[gmihalache.com/docs/partial_capital.pdf](https://gmihalache.com/docs/partial_capital.pdf).
+[gmihalache.com/docs/M_arrears_investment.pdf](https://gmihalache.com/docs/M_arrears_investment.pdf).
 
 The package reproduces every exhibit of the paper and its online appendix, and every computed number quoted in the
 text. It can do so in two ways:
